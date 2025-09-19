@@ -43,8 +43,12 @@ export default function Home() {
         throw new Error(json?.message || "Error fetching weather");
       }
       setWeather(json);
-    } catch (err: any) {
-      setError(err.message || "Unknown error");
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message || "Unknown error");
+      } else {
+        setError("Unknown error");
+      }
     } finally {
       setLoading(false);
     }
